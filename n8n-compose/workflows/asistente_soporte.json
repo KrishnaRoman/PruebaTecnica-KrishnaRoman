@@ -1,0 +1,97 @@
+{
+  "name": "Asistente de soporte",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "soporte-documental",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "352409c9-c924-4448-a84d-395917639c7b",
+      "name": "Webhook",
+      "webhookId": "d27a3052-57a4-4d44-9e81-c22610a07771"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{$json.answer}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        0
+      ],
+      "id": "9c3fe83a-ec3a-47cc-bd38-bc7b6d30737c",
+      "name": "Responder al Usuario"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://172.17.0.1:8000/ask",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "question",
+              "value": "=\"{{ $json.body.question }}\""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c5c60932-cb2b-44bd-854d-d12111a76e0e",
+      "name": "Consultar Api Python"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Consultar Api Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar Api Python": {
+      "main": [
+        [
+          {
+            "node": "Responder al Usuario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b00d4cfa-36cc-4c37-9812-8f09a397ab93",
+  "meta": {
+    "instanceId": "e031624aff02ff60e5433d1c29edf2f471da53dabb6465d36d4971e0b82cf791"
+  },
+  "id": "QkNEBtVVoH3a2vA1",
+  "tags": []
+}
